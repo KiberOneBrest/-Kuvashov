@@ -49,7 +49,7 @@ export default function QuestionnaireForm() {
       } else {
         setStatus(data.error || 'Ошибка отправки');
       }
-    } catch {
+    } catch (error) {
       setStatus('Ошибка соединения');
     }
 
@@ -59,9 +59,24 @@ export default function QuestionnaireForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-xl backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 space-y-5"
+      className="
+        w-full
+        max-w-md
+        sm:max-w-lg
+        md:max-w-xl
+        backdrop-blur-xl
+        bg-white/10
+        border
+        border-white/20
+        rounded-2xl
+        sm:rounded-3xl
+        p-5
+        sm:p-8
+        space-y-4
+        sm:space-y-5
+      "
     >
-      <h2 className="text-3xl font-bold text-white">
+      <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">
         Анкета
       </h2>
 
@@ -72,7 +87,19 @@ export default function QuestionnaireForm() {
         value={formData.name}
         onChange={handleChange}
         required
-        className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 outline-none"
+        className="
+          w-full
+          h-12
+          sm:h-14
+          px-4
+          rounded-xl
+          bg-white/10
+          text-white
+          placeholder:text-white/60
+          border
+          border-white/20
+          outline-none
+        "
       />
 
       <input
@@ -82,7 +109,19 @@ export default function QuestionnaireForm() {
         value={formData.height}
         onChange={handleChange}
         required
-        className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 outline-none"
+        className="
+          w-full
+          h-12
+          sm:h-14
+          px-4
+          rounded-xl
+          bg-white/10
+          text-white
+          placeholder:text-white/60
+          border
+          border-white/20
+          outline-none
+        "
       />
 
       <input
@@ -92,7 +131,19 @@ export default function QuestionnaireForm() {
         value={formData.favoriteColor}
         onChange={handleChange}
         required
-        className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 outline-none"
+        className="
+          w-full
+          h-12
+          sm:h-14
+          px-4
+          rounded-xl
+          bg-white/10
+          text-white
+          placeholder:text-white/60
+          border
+          border-white/20
+          outline-none
+        "
       />
 
       <input
@@ -101,19 +152,43 @@ export default function QuestionnaireForm() {
         value={formData.birthDate}
         onChange={handleChange}
         required
-        className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 outline-none"
+        className="
+          w-full
+          h-12
+          sm:h-14
+          px-4
+          rounded-xl
+          bg-white/10
+          text-white
+          border
+          border-white/20
+          outline-none
+        "
       />
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3 rounded-xl bg-white text-black font-semibold hover:opacity-90 transition"
+        className="
+          w-full
+          h-12
+          sm:h-14
+          rounded-xl
+          bg-white
+          text-black
+          font-semibold
+          text-base
+          sm:text-lg
+          transition
+          hover:opacity-90
+          disabled:opacity-60
+        "
       >
         {loading ? 'Отправка...' : 'Отправить'}
       </button>
 
       {status && (
-        <p className="text-center text-white">
+        <p className="text-center text-white text-sm sm:text-base">
           {status}
         </p>
       )}
